@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex,nofollow'>
+<meta name='theme-color' content='#4338ca'>
+<title>Espace Directeur</title>
+<link rel='stylesheet' href='assets/css/style.css'>
+</head>
+<body>
+<div id='login'></div>
+<div id='app' class='hidden'>
+  <header class='top'>
+    <img src='assets/img/logo.jpeg' alt='Logo Groupe Scolaire Lumbama' class='logo'><h1>Espace Directeur · Groupe Scolaire Lumbama</h1>
+    <span id='who'></span>
+    <button class='btn ghost' id='pwd'><i data-ic=key></i> Mot de passe</button>
+    <button class='btn ghost' id='out'>Déconnexion</button>
+  </header>
+  <div class='shell'>
+  <aside class='side'><nav id='nav'></nav></aside>
+  <main class='wrap'>
+    <div class='print-head'><img src='assets/img/logo.jpeg' alt='Logo Groupe Scolaire Lumbama' class='logo'><div><b>GROUPE SCOLAIRE LUMBAMA</b><br><i>Discipline · Travail · Réussite</i></div></div>
+    <section id='t-dash'>
+      <div class='grid' id='stats'></div>
+      <div class='card'><h3>Effectifs par classe</h3><div class='tablewrap' id='eff'></div></div>
+    </section>
+
+    <section id='t-res' class='hidden'>
+      <div class='card'>
+        <div class='row'><label>Statut
+          <select id='fst'><option value=''>Tous</option><option value='en_attente'>En attente</option><option value='a_corriger'>À corriger</option><option value='valide'>Validé</option><option value='publie'>Publié</option></select></label></div>
+        <div class='tablewrap' id='sl'></div>
+      </div>
+      <div class='card' id='detail'><p class='note'>Sélectionnez une transmission pour l’examiner.</p></div>
+      <div class='card'>
+        <h3><i data-ic=megaphone></i> Publication des résultats par classe</h3>
+        <p class='note'>Une classe est « prête à publier » quand tous ses cours sont validés. Après publication, les élèves peuvent consulter leur bulletin (après paiement si le paiement est activé). Vous pouvez retirer la publication en cas d’erreur.</p>
+        <div class='tablewrap' id='publ'></div>
+      </div>
+      <div class='card' id='pubdetail'><p class='note'>Cliquez sur « Détails » pour voir l’état de chaque cours d’une classe.</p></div>
+    </section>
+
+    <section id='t-etu' class='hidden'>
+      <form class='card' id='fe' data-a='etudiant_save'>
+        <h3>Fiche étudiant</h3>
+        <input type='hidden' name='id'>
+        <div class='row'>
+          <label>Matricule (auto si vide)<input name='matricule'></label>
+          <label>Nom<input name='nom' required></label>
+          <label>Postnom<input name='postnom'></label>
+          <label>Prénom<input name='prenom'></label>
+          <label>Sexe<select name='sexe'><option value='M'>M</option><option value='F'>F</option></select></label>
+        </div>
+        <div class='row'>
+          <label>Date de naissance<input type='date' name='date_naissance'></label>
+          <label>Lieu de naissance<input name='lieu_naissance'></label>
+          <label>Adresse<input name='adresse'></label>
+          <label>Téléphone<input name='telephone'></label>
+          <label>Classe<select name='classe_id' class='classe'></select></label>
+        </div>
+        <button class='btn'><i data-ic=save></i> Enregistrer</button> <button type='button' class='btn ghost' style='background:#64748b' data-new>Nouveau / Annuler</button>
+      </form>
+      <div class='card'>
+        <div class='row'><label>Recherche (nom ou matricule)<input id='q'></label><button class='btn' id='qb'>Rechercher</button></div>
+        <div class='tablewrap' id='el'></div>
+      </div>
+    </section>
+
+    <section id='t-ens' class='hidden'>
+      <form class='card' data-a='enseignant_save'>
+        <h3>Nouvel enseignant</h3>
+        <div class='row'>
+          <label>Nom complet<input name='nom_complet' required></label>
+          <label>Nom d’utilisateur<input name='username' required></label>
+          <label>Mot de passe (8+)<input name='password' type='password' required minlength='8'></label>
+          <label>Sexe<select name='sexe'><option value=''>—</option><option value='M'>M</option><option value='F'>F</option></select></label>
+          <label>Téléphone<input name='telephone'></label>
+          <label>Adresse<input name='adresse'></label>
+        </div>
+        <button class='btn'>Créer le compte</button>
+      </form>
+      <div class='card'><div class='tablewrap' id='enl'></div></div>
+      <form class='card' data-a='attribuer'>
+        <h3>Attribuer une classe et un cours</h3>
+        <div class='row'>
+          <label>Enseignant<select name='enseignant_id' id='ensel'></select></label>
+          <label>Classe<select name='classe_id' class='classe'></select></label>
+          <label>Cours<select name='cours_id' class='cours'></select></label>
+          <button class='btn'>Attribuer</button>
+        </div>
+      </form>
+      <div class='card'><div class='tablewrap' id='atl'></div></div>
+    </section>
+
+    <section id='t-ref' class='hidden'>
+      <div class='row'>
+        <form class='card' data-a='option_save'>
+          <h3>Option</h3>
+          <input type='hidden' name='id'>
+          <label>Nom<input name='nom' required></label>
+          <label>Section<input name='section'></label><br><button class='btn'>Enregistrer</button> <button type='button' class='btn ghost' style='background:#64748b' data-new>Nouveau / Annuler</button>
+        </form>
+        <form class='card' data-a='classe_save'>
+          <h3>Classe / promotion</h3>
+          <input type='hidden' name='id'>
+          <label>Nom<input name='nom' required></label>
+          <label>Option<select name='option_id' class='option'></select></label>
+          <label>Année<select name='annee_id' class='annee'></select></label><br><button class='btn'>Enregistrer</button> <button type='button' class='btn ghost' style='background:#64748b' data-new>Nouveau / Annuler</button>
+        </form>
+        <form class='card' data-a='seuil_save'>
+          <h3>Seuil de validation (%)</h3>
+          <label>Seuil<input name='seuil' id='seuil' type='number' min='0' max='100' step='0.5'></label><br><button class='btn'>Enregistrer</button>
+        </form>
+      </div>
+      <div class='row' style='align-items:flex-start'>
+        <div class='card' style='flex:1;min-width:280px'><h3>Options</h3><div class='tablewrap' id='opl'></div></div>
+        <div class='card' style='flex:1;min-width:280px'><h3>Classes / promotions</h3><div class='tablewrap' id='cll'></div></div>
+      </div>
+      <form class='card' data-a='ecole_save'>
+        <h3>Informations de l’école (en-tête du bulletin)</h3>
+        <div class='row'>
+          <label>Nom de l’école<input name='nom' required></label>
+          <label>Province<input name='province'></label>
+          <label>Ville<input name='ville'></label>
+          <label>Commune / Territoire<input name='commune'></label>
+          <label>Code de l’école<input name='code' maxlength='12'></label>
+          <button class='btn'>Enregistrer</button>
+        </div>
+      </form>
+      <form class='card' data-a='cc_save'>
+        <h3>Cours d’une classe (maxima)</h3>
+        <div class='row'>
+          <label>Classe<select name='classe_id' class='classe' id='ccc'></select></label>
+          <label>Cours<input name='cours_nom' required></label>
+          <label>Maximum par période<input name='max_periode' type='number' min='1' step='0.5' required></label>
+          <label>Ordre<input name='ordre' type='number' value='0'></label>
+          <label>Examen (2 x période)<input name='a_examen' type='checkbox' checked></label>
+          <button class='btn'>Enregistrer</button>
+        </div>
+      </form>
+      <div class='card'><div class='tablewrap' id='ccl'></div></div>
+    </section>
+
+    <section id='t-insc' class='hidden'>
+      <form class='card' data-a='insc_param_save'>
+        <h3>Période et limite générales des inscriptions</h3>
+        <p class='banner' id='istate'></p>
+        <div class='row'>
+          <label>Date de début<input type='date' name='debut'></label>
+          <label>Date de fin<input type='date' name='fin'></label>
+          <label>Nombre maximum d’inscriptions (0 = illimité)<input type='number' name='max' min='0' value='0'></label>
+          <button class='btn'>Enregistrer</button>
+        </div>
+        <p class='note'>Ces valeurs servent pour les classes qui n’ont pas leurs propres dates (voir « Inscriptions par classe » plus bas). Les candidats s’inscrivent sur la page <b>inscription.html</b>. Hors de la période ou après le maximum, le formulaire est fermé automatiquement. Une inscription rejetée libère une place.</p>
+      </form>
+      <div class='card'>
+        <h3>Inscriptions par classe</h3>
+        <p class='note'>Pour chaque classe : date d’ouverture, date de clôture et nombre de places. Une case vide reprend les valeurs générales ci-dessus. Le candidat ne peut choisir que les classes ouvertes.</p>
+        <div class='row'>
+          <label>Début<input type='date' id='cbd'></label>
+          <label>Fin<input type='date' id='cbf'></label>
+          <label>Places<input type='number' min='0' id='cbm' placeholder='0 = illimité'></label>
+          <button class='btn' id='cball'>Appliquer à toutes les classes</button>
+        </div>
+        <div class='tablewrap' id='icl'></div>
+      </div>
+      <div class='card'>
+        <div class='row'>
+          <label>Statut<select id='ist'><option value=''>Tous</option><option value='en_attente'>En attente</option><option value='admis'>Admis</option><option value='rejete'>Rejetés</option></select></label>
+          <label>Recherche<input id='iq' placeholder='Nom, téléphone, matricule'></label>
+          <button class='btn' id='iqb'>Rechercher</button>
+          <button class='btn warn' id='imtb'><i data-ic=send></i> Renvoyer les e-mails en échec</button>
+          <a class='btn ok' href='api/export.php?type=admis'><i data-ic=download></i> Exporter les admis (Excel)</a>
+          <a class='btn' style='background:#64748b' href='api/export.php?type=inscriptions'>Toutes les inscriptions (Excel)</a>
+        </div>
+        <div class='tablewrap' id='il'></div>
+      </div>
+      <div class='card' id='idetail'><p class='note'>Cliquez sur « Ouvrir » pour voir le dossier d’un candidat.</p></div>
+    </section>
+
+    <section id='t-pay' class='hidden'>
+      <form class='card' data-a='paiement_param_save'>
+        <h3>Réglages du paiement des résultats</h3>
+        <div class='row'>
+          <label>Paiement obligatoire<select name='actif'><option value='1'>Oui</option><option value='0'>Non (résultats gratuits)</option></select></label>
+          <label>Montant (FC)<input type='number' name='montant' min='1'></label>
+          <label>Numéro Orange Money<input name='num_orange'></label>
+          <label>Numéro Africell Money<input name='num_africell'></label>
+          <label>Confirmation des paiements<select name='mode'><option value='manuel'>Manuelle (le Directeur confirme)</option><option value='auto'>Automatique (accès immédiat)</option></select></label>
+          <button class='btn'>Enregistrer</button>
+        </div>
+        <p class='note'><b>Manuelle</b> : l’élève voit son bulletin après votre confirmation (vérifiez la référence dans le SMS de l’opérateur). <b>Automatique</b> : l’élève voit son bulletin dès qu’il saisit une référence ; l’application ne peut pas vérifier auprès d’Orange ou d’Africell que l’argent est arrivé, donc contrôlez ensuite la liste ci-dessous et rejetez les faux paiements.</p>
+      </form>
+      <div class='card'>
+        <div class='row'>
+          <label>Statut<select id='pst'><option value=''>Tous</option><option value='en_attente'>En attente</option><option value='confirme'>Confirmés</option><option value='rejete'>Rejetés</option></select></label>
+          <b id='ptot'></b>
+          <a class='btn ok' href='api/export.php?type=paiements'><i data-ic=download></i> Exporter (Excel)</a>
+        </div>
+        <div class='tablewrap' id='pl'></div>
+      </div>
+    </section>
+
+    <section id='t-rap' class='hidden'>
+      <div class='card'>
+        <h3>Rapport : qui a consulté ses résultats ?</h3>
+        <div class='row'>
+          <label>Classe<select id='rapc'></select></label>
+          <label>Afficher<select id='rapf'><option value=''>Tous</option><option value='consulte'>Ont consulté</option><option value='non_consulte'>N’ont pas consulté</option><option value='paye'>Ont payé</option><option value='non_paye'>N’ont pas payé</option></select></label>
+          <a class='btn ok' id='rapx' href='api/export.php?type=rapport'><i data-ic=download></i> Exporter (Excel)</a>
+        </div>
+        <div class='grid' id='rapstats'></div>
+      </div>
+      <div class='card'><div class='tablewrap' id='rapl'></div></div>
+    </section>
+
+    <section id='t-set' class='hidden'>
+      <form class='card' data-a='mail_param_save'>
+        <h3><i data-ic=mail></i> E-mails d’admission et de rejet</h3>
+        <p class='banner' id='mstate'></p>
+        <div class='form-grid'>
+          <label>Fournisseur<select id='mpre'><option value=''>— Choisir pour remplir —</option><option value='gmail'>Gmail</option><option value='outlook'>Outlook / Hotmail</option><option value='yahoo'>Yahoo</option><option value='autre'>Autre</option></select></label>
+          <label>Serveur d’envoi (SMTP)<input name='host' placeholder='smtp.gmail.com'></label>
+          <label>Port<input name='port' type='number' placeholder='465'></label>
+          <label>Sécurité<select name='secure'><option value='ssl'>SSL (port 465)</option><option value='tls'>TLS / STARTTLS (port 587)</option><option value='none'>Aucune</option></select></label>
+          <label>Adresse e-mail (identifiant)<input name='user' type='email' placeholder='ecole@gmail.com'></label>
+          <label>Mot de passe (vide = inchangé)<input name='pass' type='password' autocomplete='new-password'></label>
+          <label>Adresse d’expédition<input name='from' type='email' placeholder='identique à l’identifiant'></label>
+          <label>Nom affiché<input name='from_name' placeholder='Groupe Scolaire Lumbama'></label>
+          <label>Adresse publique de l’application (liens dans les e-mails)<input name='url' placeholder='http://192.168.1.10/ecole  ou  https://monecole.cd/ecole'></label>
+          <label>Vérifier le certificat<select name='verify'><option value='1'>Oui (recommandé)</option><option value='0'>Non (si erreur de certificat)</option></select></label>
+        </div>
+        <button class='btn'>Enregistrer</button>
+        <details style='margin-top:10px'><summary><b>Comment faire avec Gmail ?</b></summary>
+          <ol class='note'>
+            <li>Sur le compte Gmail de l’école, activez la <b>validation en 2 étapes</b> (myaccount.google.com &gt; Sécurité).</li>
+            <li>Dans la même page, créez un <b>mot de passe d’application</b> : Google donne un code de 16 lettres.</li>
+            <li>Ici : choisissez « Gmail », écrivez l’adresse Gmail, collez le code de 16 lettres comme mot de passe, puis Enregistrer.</li>
+            <li>Cliquez sur « Envoyer le test » ci-dessous. L’ordinateur doit être connecté à Internet.</li>
+          </ol></details>
+      </form>
+      <div class='card'>
+        <h3>Tester l’envoi</h3>
+        <div class='row'><label>Envoyer un test à<input id='mtest' type='email' placeholder='votre.adresse@gmail.com'></label><button class='btn' id='mtestb'><i data-ic=send></i> Envoyer le test</button></div>
+        <p id='mres' class='note'></p>
+        <p class='note'>Si l’envoi échoue, vous pouvez toujours donner le matricule au candidat par <b>WhatsApp</b> : un bouton est disponible dans le dossier de chaque inscription traitée.</p>
+      </div>
+      <div class='card'><h3>Journal des e-mails</h3><div class='tablewrap' id='mlog'></div></div>
+      <div class='card'>
+        <h3><i data-ic=save></i> Sauvegarde de la base de données</h3>
+        <p class='note'>Télécharge un fichier .sql avec toutes les données (élèves, cotes, inscriptions, paiements…). Faites-le régulièrement et gardez le fichier sur une clé USB. Pour restaurer : phpMyAdmin, onglet Importer.</p>
+        <a class='btn' href='api/backup.php'><i data-ic=save></i> Télécharger la sauvegarde</a>
+      </div>
+    </section>
+
+    <section id='t-exa' class='hidden'>
+      <div class='grid' id='exst'></div>
+      <div class='card'>
+        <h3>Vérification des examens</h3>
+        <div class='row'><label>Afficher<select id='exf'>
+          <option value='a_verifier'>À vérifier (transmis par les enseignants)</option><option value='valide'>Validés (non publiés)</option>
+          <option value='resultats_publies'>Résultats publiés</option><option value='a_corriger'>Retournés aux enseignants</option>
+          <option value='publie'>Publiés (en cours / à venir)</option><option value=''>Tous</option></select></label></div>
+        <div class='tablewrap' id='exl'></div>
+      </div>
+      <div class='card hidden' id='exd'></div>
+      <div class='card hidden' id='exc'></div>
+      <div class='card'><h3>Taux de réussite par classe</h3><div class='tablewrap' id='exrc'></div></div>
+      <div class='card'><h3>Moyenne générale par cours (sur 20)</h3><div class='tablewrap' id='exmc'></div></div>
+      <form class='card' id='exia'>
+        <h3><i data-ic=bot></i> Intelligence artificielle de correction</h3>
+        <p class='note' id='exiast'></p>
+        <div class='row'>
+          <label>Fournisseur<select name='fournisseur'></select></label>
+          <label>Clé API<input type='password' name='cle' autocomplete='off'></label>
+          <label>Modèle<input name='modele'></label>
+          <label>Correction IA<select name='actif'><option value='1'>Activée</option><option value='0'>Désactivée</option></select></label>
+        </div>
+        <p class='note' id='exialien'></p>
+        <div class='row' style='margin-top:8px'><button class='btn'><i data-ic=save></i> Enregistrer</button>
+          <button type='button' class='btn ghost-d' id='exiat'><i data-ic=check></i> Tester la connexion</button>
+          <button type='button' class='btn ghost-d' id='exilist'><i data-ic=list></i> Lister les modèles</button></div>
+        <p class='note' id='eximod'></p>
+        <p class='note'>Offres gratuites : <b>Google Gemini</b> (le plus simple, clé gratuite sur Google AI Studio), <b>Groq</b> et <b>OpenRouter</b> (modèles finissant par « :free »). Les offres gratuites ont une limite de requêtes par minute et par jour : en cas de dépassement, relancez la correction plus tard. L’IA propose seulement des notes provisoires. Elle ne publie jamais rien.</p>
+      </form>
+      <div class='card'>
+        <h3><i data-ic=key></i> Accès des étudiants aux examens</h3>
+        <p class='note'>Chaque étudiant se connecte avec son matricule et un code personnel remis par la Direction (à changer à la première connexion).</p>
+        <div class='row'><label>Classe<select class='classe' id='excl'></select></label>
+          <label class='inl'><input type='checkbox' id='extous'> Régénérer aussi les codes existants</label>
+          <button class='btn' id='excodes'>Générer les codes</button></div>
+        <div id='excodel'></div>
+      </div>
+    </section>
+
+    <section id='t-his' class='hidden'>
+      <div class='card'>
+        <div class='row'><label>Filtre<select id='hf'><option value=''>Toutes les opérations</option><option value='publications'>Publications</option></select></label>
+          <label>Supprimer<select id='hdel'><option value='0'>Tout l’historique</option><option value='30'>Plus de 30 jours</option><option value='90'>Plus de 90 jours</option><option value='365'>Plus d’un an</option></select></label>
+          <button class='btn err' id='hdelb'><i data-ic=trash></i> Supprimer l’historique</button></div>
+        <div class='tablewrap' id='hl'></div>
+      </div>
+    </section>
+  </main>
+  </div>
+</div>
+<script src='assets/js/icons.js'></script>
+<script src='assets/js/common.js'></script>
+<script src='assets/js/directeur.js'></script>
+</body>
+</html>

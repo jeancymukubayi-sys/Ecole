@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /sql/
+Disallow: /admin.html
+Disallow: /admin_dash.html
+Disallow: /examens_ens.html
+Disallow: /mes_examens.html
+Disallow: /resultats.html
+Disallow: /install.php
+Disallow: /reparer.php
+
+Sitemap: https://www.VOTRE-DOMAINE.com/sitemap.xml

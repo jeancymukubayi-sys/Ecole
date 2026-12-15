@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex,nofollow'>
+<meta name='theme-color' content='#4338ca'>
+<title>Espace Enseignant</title>
+<link rel='stylesheet' href='assets/css/style.css'>
+</head>
+<body>
+<div id='login'></div>
+<div id='app' class='hidden'>
+  <header class='top'>
+    <img src='assets/img/logo.jpeg' alt='Logo Groupe Scolaire Lumbama' class='logo'><h1>Espace Enseignant · Groupe Scolaire Lumbama</h1>
+    <span id='who'></span>
+    <a class='btn ghost' href='examens_ens.html'><i data-ic=file-text></i> Examens</a>
+    <button class='btn ghost' id='pwd'><i data-ic=key></i> Mot de passe</button>
+    <button class='btn ghost' id='out'>Déconnexion</button>
+  </header>
+  <main class='wrap'>
+    <div class='print-head'><img src='assets/img/logo.jpeg' alt='Logo Groupe Scolaire Lumbama' class='logo'><div><b>GROUPE SCOLAIRE LUMBAMA</b><br><i>Discipline · Travail · Réussite</i></div></div>
+    <section class='card'>
+      <div class='row'>
+        <label>Classe<select id='classe'></select></label>
+        <label>Cours<select id='cours'></select></label>
+        <span id='badge'></span>
+      </div>
+      <p id='com' class='note'></p>
+    </section>
+    <section class='card'>
+      <div class='tablewrap'><table id='grid'></table></div>
+      <p class='note'>Les totaux affichés ici sont indicatifs. Le calcul officiel est fait par le serveur.</p>
+      <div class='row noprint'>
+        <button class='btn' id='save' disabled><i data-ic=save></i> Enregistrer</button>
+        <button class='btn warn' id='send' disabled><i data-ic=upload></i> Transmettre au Directeur</button>
+        <button class='btn ghost noprint' style='background:#64748b' onclick='window.print()'><i data-ic=printer></i> Imprimer</button>
+      </div>
+    </section>
+    <section class='card'>
+      <h3>Mes transmissions</h3>
+      <div class='tablewrap'><table id='hist'></table></div>
+    </section>
+  </main>
+</div>
+<script src='assets/js/icons.js'></script>
+<script src='assets/js/common.js'></script>
+<script src='assets/js/enseignant.js'></script>
+</body>
+</html>

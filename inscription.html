@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Inscription en ligne 2025-2026 | Groupe Scolaire Lumbama</title>
+<meta name='description' content='Inscrivez votre enfant au Groupe Scolaire Lumbama en quelques minutes : formulaire d’inscription en ligne, choix de l’option et de la classe, réponse par e-mail.'>
+<meta name='robots' content='index,follow'>
+<meta name='theme-color' content='#4338ca'>
+<link rel='canonical' href='https://www.VOTRE-DOMAINE.com/inscription.html'>
+<meta property='og:type' content='website'>
+<meta property='og:title' content='Inscription en ligne | Groupe Scolaire Lumbama'>
+<meta property='og:description' content='Formulaire d’inscription en ligne du Groupe Scolaire Lumbama.'>
+<meta property='og:url' content='https://www.VOTRE-DOMAINE.com/inscription.html'>
+<meta property='og:image' content='https://www.VOTRE-DOMAINE.com/assets/img/logo.jpeg'>
+<link rel='icon' href='assets/img/logo.jpeg'>
+<link rel='stylesheet' href='assets/css/style.css'>
+</head>
+<body>
+<header class='top'>
+  <img src='assets/img/logo.jpeg' alt='Logo Groupe Scolaire Lumbama' class='logo'>
+  <h1>Groupe Scolaire Lumbama · Formulaire d’inscription</h1>
+</header>
+<main class='wrap'>
+  <div id='etat' class='card'>Chargement…</div>
+
+  <form id='fi' class='card hidden'>
+    <h3 class='sec'>Identité</h3>
+    <div class='form-grid'>
+      <label>Nom *<input name='nom' required maxlength='80'></label>
+      <label>Post-nom *<input name='postnom' required maxlength='80'></label>
+      <label>Prénom *<input name='prenom' required maxlength='80'></label>
+      <label>Sexe *<select name='sexe' required><option value=''>— Choisir —</option><option value='M'>Masculin</option><option value='F'>Féminin</option></select></label>
+    </div>
+
+    <h3 class='sec'>Études souhaitées</h3>
+    <div class='form-grid'>
+      <label>Option *<select name='option_id' id='fo' required></select></label>
+      <label>Classe *<select name='classe_id' id='fc' required></select></label>
+    </div>
+
+    <h3 class='sec'>Origine</h3>
+    <div class='form-grid'>
+      <label>Nationalité *<input name='nationalite' value='Congolaise' required></label>
+      <label>Province d’origine *<input name='province_origine' list='provinces' required></label>
+      <label>Ville natale *<input name='ville_natale' required></label>
+    </div>
+    <datalist id='provinces'>
+      <option>Kinshasa</option><option>Kongo Central</option><option>Kwango</option><option>Kwilu</option><option>Mai-Ndombe</option>
+      <option>Kasaï</option><option>Kasaï-Central</option><option>Kasaï-Oriental</option><option>Lomami</option><option>Sankuru</option>
+      <option>Maniema</option><option>Sud-Kivu</option><option>Nord-Kivu</option><option>Ituri</option><option>Haut-Uélé</option>
+      <option>Bas-Uélé</option><option>Tshopo</option><option>Tshuapa</option><option>Équateur</option><option>Mongala</option>
+      <option>Nord-Ubangi</option><option>Sud-Ubangi</option><option>Tanganyika</option><option>Haut-Lomami</option><option>Lualaba</option><option>Haut-Katanga</option>
+    </datalist>
+
+    <h3 class='sec'>Famille et activités</h3>
+    <div class='form-grid'>
+      <label>Nom du père *<input name='nom_pere' required></label>
+      <label>Nom de la mère *<input name='nom_mere' required></label>
+      <label>Activité hors scolaire<input name='activite_hors_scolaire' placeholder='Sport, musique, commerce…'></label>
+    </div>
+
+    <h3 class='sec'>Contacts</h3>
+    <div class='form-grid'>
+      <label>Téléphone *<input name='telephone' type='tel' required placeholder='0812345678'></label>
+      <label>Email *<input name='email' type='email' required placeholder='nom@exemple.com'></label>
+    </div>
+    <p class='note'>Votre email sert à vous informer si vous êtes admis(e) ou rejeté(e). Les champs marqués * sont obligatoires.</p>
+    <div style='display:none'><input name='site_web' tabindex='-1' autocomplete='off'></div>
+    <button class='btn'><i data-ic=send></i> Envoyer mon inscription</button>
+  </form>
+
+  <div id='ok' class='card hidden'></div>
+</main>
+<script src='assets/js/icons.js'></script>
+<script src='assets/js/common.js'></script>
+<script src='assets/js/inscription.js'></script>
+</body>
+</html>

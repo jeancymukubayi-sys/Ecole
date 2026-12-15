@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='robots' content='noindex,nofollow'>
+<meta name='theme-color' content='#4338ca'>
+<title>Examens · Espace Enseignant</title>
+<link rel='stylesheet' href='assets/css/style.css'>
+</head>
+<body>
+<div id='login'></div>
+<div id='app' class='hidden'>
+  <header class='top'>
+    <img src='assets/img/logo.jpeg' alt='Logo' class='logo'><h1>Examens · Espace Enseignant</h1>
+    <span id='who'></span>
+    <a class='btn ghost' href='admin_dash.html'><i data-ic=arrow-left></i> Saisie des cotes</a>
+    <button class='btn ghost' id='pwd'><i data-ic=key></i> Mot de passe</button>
+    <button class='btn ghost' id='out'>Déconnexion</button>
+  </header>
+  <main class='wrap'>
+    <section id='v-liste'>
+      <div class='grid' id='st'></div>
+      <div class='card'>
+        <div class='row'><h3 style='flex:1;margin:0'>Mes examens</h3><button class='btn' id='nouveau'><i data-ic=plus></i> Nouvel examen</button></div>
+        <div class='tablewrap' id='liste'></div>
+      </div>
+      <div class='card'>
+        <h3><i data-ic=book></i> Banque de questions</h3>
+        <div class='row'><label>Recherche<input id='bq'></label><button class='btn' id='bqb'>Rechercher</button></div>
+        <div class='tablewrap' id='banque'></div>
+      </div>
+    </section>
+
+    <section id='v-edit' class='hidden'>
+      <div class='row'><button class='btn ghost' style='background:#64748b' id='back1'><i data-ic=arrow-left></i> Retour</button><span id='ebadge'></span></div>
+      <form class='card' id='fe'>
+        <h3>Examen</h3>
+        <div class='row'>
+          <label>Classe · option · cours<select name='classe_cours_id' id='ecc' required></select></label>
+          <label>Type d’évaluation (case du bulletin)<select name='type_evaluation' required>
+            <option value='p1'>1re période</option><option value='p2'>2e période</option><option value='e1'>Examen du 1er semestre</option>
+            <option value='p3'>3e période</option><option value='p4'>4e période</option><option value='e2'>Examen du 2e semestre</option></select></label>
+        </div>
+        <div class='row'>
+          <label>Titre<input name='titre' required maxlength='150'></label>
+          <label>Date et heure de début (horloge de cet appareil)<input type='datetime-local' name='date_debut' required></label>
+          <label>Durée (minutes)<input type='number' name='duree_minutes' min='5' max='600' value='60' required></label>
+        </div>
+        <label>Consignes pour les étudiants (facultatif)<textarea name='consignes' rows='2'></textarea></label>
+        <p class='note' id='dircom'></p>
+        <div class='row' style='margin-top:10px'><button class='btn' id='esave'><i data-ic=save></i> Enregistrer l’examen</button></div>
+      </form>
+      <div id='qzone' class='hidden'>
+        <div class='card'>
+          <h3>Questions <span id='qtotal' class='note'></span></h3>
+          <div class='tablewrap' id='qlist'></div>
+        </div>
+        <form class='card' id='fq'>
+          <h3 id='qtitle'>Ajouter une question</h3>
+          <input type='hidden' name='id'>
+          <div class='row'>
+            <label>Type<select name='type' id='qtype'><option value='qcm'>QCM</option><option value='courte'>Réponse courte</option><option value='developpement'>Développement</option><option value='pratique'>Exercice pratique</option></select></label>
+            <label>Points<input type='number' name='points' min='0.25' step='0.25' value='1' required></label>
+          </div>
+          <label>Énoncé<textarea name='enonce' rows='3' required></textarea></label>
+          <div id='qcmzone'>
+            <label>Propositions (une par ligne)<textarea name='options' id='qopts' rows='4'></textarea></label>
+            <div id='qbons' class='row'></div>
+          </div>
+          <label id='lrep'>Réponse attendue (plusieurs réponses acceptées : une par ligne)<textarea name='bonne_reponse' rows='3'></textarea></label>
+          <label id='lcrit'>Critères de correction / barème détaillé (confidentiel)<textarea name='criteres' rows='3'></textarea></label>
+          <label class='inl'><input type='checkbox' name='vers_banque'> Garder aussi dans ma banque de questions</label>
+          <p class='note'><i data-ic=lock></i> Le corrigé et les critères ne sont jamais visibles par les étudiants.</p>
+          <div class='row'><button class='btn'><i data-ic=save></i> Enregistrer la question</button><button type='button' class='btn ghost' style='background:#64748b' id='qnew'>Nouvelle / Annuler</button></div>
+        </form>
+        <div class='card'>
+          <h3>Ajouter depuis ma banque</h3>
+          <div class='row'><label>Recherche<input id='bq2'></label><button class='btn' id='bq2b'>Rechercher</button></div>
+          <div class='tablewrap' id='banque2'></div>
+        </div>
+        <div class='card row'>
+          <button class='btn ok' id='epub'><i data-ic=megaphone></i> Publier l’examen aux étudiants</button>
+          <button class='btn warn hidden' id='eunpub'><i data-ic=undo></i> Retirer de la publication</button>
+          <button class='btn err hidden' id='edel'><i data-ic=trash></i> Supprimer le brouillon</button>
+        </div>
+      </div>
+    </section>
+
+    <section id='v-copies' class='hidden'>
+      <div class='row'><button class='btn ghost' style='background:#64748b' id='back2'><i data-ic=arrow-left></i> Retour</button><span id='cbadge'></span></div>
+      <div class='card'>
+        <h3 id='ctitle'></h3>
+        <p class='note' id='cinfo'></p>
+        <div class='row'>
+          <button class='btn' id='cia'><i data-ic=bot></i> Lancer / relancer la correction IA</button>
+          <button class='btn ok' id='ctout'><i data-ic=check></i> Accepter les copies sans point à vérifier</button>
+          <button class='btn warn' id='ctrans'><i data-ic=upload></i> Transmettre au Directeur</button>
+        </div>
+        <p class='note'>La correction de l’IA est provisoire : vous vérifiez chaque copie, puis le Directeur valide à son tour.</p>
+        <div class='tablewrap' id='clist'></div>
+        <div id='cabs'></div>
+      </div>
+    </section>
+
+    <section id='v-copie' class='hidden'>
+      <div class='row'><button class='btn ghost' style='background:#64748b' id='back3'><i data-ic=arrow-left></i> Retour aux copies</button></div>
+      <div class='card' id='copie'></div>
+    </section>
+  </main>
+</div>
+<script src='assets/js/icons.js'></script>
+<script src='assets/js/common.js'></script>
+<script src='assets/js/examens_ens.js'></script>
+</body>
+</html>
